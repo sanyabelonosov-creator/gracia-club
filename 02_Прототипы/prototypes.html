@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прототипы интерфейсов — Фитнес-клуб «Грация»</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 26px; color: #1e1b4b; }
+    .lead { margin: 0 0 24px; color: #475569; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .tab {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab.active { background: #e11d48; border-color: #e11d48; color: #fff; }
+    .frame {
+      display: none;
+      background: #fff;
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.08);
+    }
+    .frame.active { display: block; }
+    .browser-bar {
+      background: #e2e8f0;
+      padding: 10px 16px;
+      font-size: 13px;
+      color: #475569;
+      border-bottom: 2px solid #94a3b8;
+    }
+    .wf-body { padding: 22px; }
+    .wf-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border: 2px dashed #64748b; padding: 12px 16px; margin-bottom: 18px; border-radius: 8px;
+    }
+    .wf-box {
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .wf-grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+    .wf-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .wf-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .wf-btn {
+      display: inline-block;
+      border: 2px solid #0f172a;
+      background: #ffe4e6;
+      padding: 8px 16px;
+      font-weight: 700;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    .wf-img {
+      height: 110px;
+      border: 2px dashed #64748b;
+      background: repeating-linear-gradient(45deg, #e2e8f0, #e2e8f0 10px, #f1f5f9 10px, #f1f5f9 20px);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #475569;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .wf-input {
+      height: 36px; border: 2px solid #94a3b8; border-radius: 6px;
+      background: #fff; margin: 6px 0 12px; padding: 6px 10px; color: #64748b; font-size: 13px;
+    }
+    @media (max-width: 820px) {
+      .wf-grid-2, .wf-grid-3, .wf-grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Прототипы (wireframes) — Фитнес-клуб «Грация»</h1>
+    <p class="lead">Модуль № 2 · В1_КОД 09.02.09-1-2026-ПУ · Переключайтесь между тремя основными страницами.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-target="home">1. Главная страница</button>
+      <button class="tab" data-target="services">2. Страница «Услуги» + калькулятор</button>
+      <button class="tab" data-target="signup">3. Запись на пробное занятие</button>
+    </div>
+
+    <!-- Прототип 1: Главная -->
+    <section class="frame active" id="home">
+      <div class="browser-bar">gracia-club.ru / index.html</div>
+      <div class="wf-body">
+        <div class="wf-header">
+          <strong>[Логотип] Фитнес-клуб «Грация»</strong>
+          <span>Главная | Услуги | Запись на пробное занятие</span>
+        </div>
+
+        <div class="wf-grid-2">
+          <div class="wf-box">
+            <h3>Девиз клуба (H1)</h3>
+            <p>Краткий мотивирующий слоган о здоровье, силе и грации.</p>
+            <span class="wf-btn">Записаться на пробное занятие</span>
+          </div>
+          <div class="wf-img">[Фото зала / групповой тренировки]</div>
+        </div>
+
+        <div class="wf-grid-3">
+          <div class="wf-box"><strong>Преимущество 1</strong><br>Профессионалы с многолетним опытом...</div>
+          <div class="wf-box"><strong>Преимущество 2</strong><br>Знаем потребности в фитнесе...</div>
+          <div class="wf-box"><strong>Преимущество 3</strong><br>Уникальная программа лояльности...</div>
+        </div>
+
+        <div class="wf-box" style="text-align:center;">
+          <strong>Слайдер с отзывами</strong><br>
+          ‹ [ Отзыв клиента: текст + имя + направление ] ›<br>
+          • ○ ○
+        </div>
+
+        <div class="wf-box" style="display:flex; justify-content:space-between; align-items:center;">
+          <span>Переход на страницу «Услуги»</span>
+          <span class="wf-btn">Смотреть услуги →</span>
+        </div>
+
+        <div class="wf-box" style="margin-bottom:0;">
+          <strong>Подвал (Footer):</strong> Адрес | Телефон | Электронная почта
+        </div>
+      </div>
+    </section>
+
+    <!-- Прототип 2: Услуги -->
+    <section class="frame" id="services">
+      <div class="browser-bar">gracia-club.ru / services.html</div>
+      <div class="wf-body">
+        <div class="wf-header">
+          <strong>[Логотип] Фитнес-клуб «Грация»</strong>
+          <span>Главная | <u>Услуги</u> | Запись на пробное занятие</span>
+        </div>
+
+        <h3>Популярные услуги</h3>
+        <div class="wf-grid-4">
+          <div class="wf-box"><div class="wf-img">Йога</div><strong>Йога</strong><br>от 600 руб.</div>
+          <div class="wf-box"><div class="wf-img">Стретчинг</div><strong>Стретчинг</strong><br>от 500 руб.</div>
+          <div class="wf-box"><div class="wf-img">Джампинг</div><strong>Джампинг</strong><br>от 650 руб.</div>
+          <div class="wf-box"><div class="wf-img">Пилатес</div><strong>Пилатес</strong><br>от 560 руб.</div>
+        </div>
+
+        <div class="wf-grid-2">
+          <div class="wf-box">
+            <h3>Калькулятор абонемента на месяц</h3>
+            <label>Услуга:</label>
+            <div class="wf-input">[ Выпадающий список: Йога / Стретчинг / Джампинг / Пилатес ]</div>
+            <label>Количество занятий (от 4 до 12):</label>
+            <div class="wf-input">[ Ползунок / числовое поле: 8 ]</div>
+            <label>Тариф:</label>
+            <div class="wf-grid-3">
+              <div class="wf-box" style="margin:0;"><strong>Выгодный</strong><br>Групповые</div>
+              <div class="wf-box" style="margin:0;"><strong>Комфортный</strong><br>Мини-группы (2–3)</div>
+              <div class="wf-box" style="margin:0;"><strong>Усиленный</strong><br>Персональный тренер</div>
+            </div>
+          </div>
+          <div class="wf-box">
+            <h3>Итог расчёта</h3>
+            <p style="font-size:28px; font-weight:800; margin:12px 0;">4 400 ₽</p>
+            <p>Цена за 1 занятие × кол-во занятий</p>
+            <span class="wf-btn">Записаться</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Прототип 3: Запись -->
+    <section class="frame" id="signup">
+      <div class="browser-bar">gracia-club.ru / signup.html</div>
+      <div class="wf-body">
+        <div class="wf-header">
+          <strong>[Логотип] Фитнес-клуб «Грация»</strong>
+          <span>Главная | Услуги | <u>Запись на пробное занятие</u></span>
+        </div>
+
+        <div class="wf-grid-2">
+          <div class="wf-box">
+            <h3>Форма записи на пробное занятие</h3>
+            <label>ФИО * (кириллица и пробелы)</label>
+            <div class="wf-input">Иванова Анна Сергеевна</div>
+            <label>Телефон * (+7(XXX)-XXX-XX-XX)</label>
+            <div class="wf-input">+7(999)-123-45-67</div>
+            <label>Email *</label>
+            <div class="wf-input">anna@example.ru</div>
+            <label>Выбор услуги *</label>
+            <div class="wf-input">[ Выберите услугу ]</div>
+            <p>☑ Согласие с политикой клуба *</p>
+            <span class="wf-btn">Записаться</span>
+            <p style="color:#dc2626; font-size:12px;">* Ошибки валидации выводятся прямо под каждым полем</p>
+          </div>
+          <div class="wf-box">
+            <h3>Памятка клиенту</h3>
+            <p>• Все поля обязательны для заполнения.</p>
+            <p>• После валидации данные сохраняются в базу данных.</p>
+            <p>• Адаптация под 360×800px и десктоп.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const frames = document.querySelectorAll('.frame');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        frames.forEach(f => f.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги и калькулятор — Фитнес-клуб «Грация»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="Логотип фитнес-клуба Грация">
+        <span>Грация</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a class="active" href="services.html">Услуги</a>
+        <a href="signup.html">Запись на пробное занятие</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Популярные услуги клуба</h1>
+        <p>Выберите направление тренировок, изучите описание и рассчитайте примерную стоимость абонемента на месяц от 4 до 12 занятий.</p>
+      </div>
+    </section>
+
+    <!-- Карточки услуг (тексты и цены из услуги.txt) -->
+    <section class="section">
+      <div class="container">
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-media">
+              <img src="img/yoga.jpg" alt="Йога в фитнес-клубе Грация">
+              <span class="service-badge">Баланс и гибкость</span>
+            </div>
+            <div class="service-body">
+              <h3>Йога</h3>
+              <p>Занятие включает силовые и растягивающие асаны, дыхательные упражнения, элементы медитации. Способствует укреплению всех групп мышц, повышает гибкость тела, гармонизирует эмоциональное состояние, делает человека более внимательным и собранным. Помогает быстрее восстанавливаться после силовых тренировок и приводит к улучшению силовых показателей.</p>
+              <div class="service-footer">
+                <div class="service-price">от 600 руб. <span>за одно занятие</span></div>
+                <a class="btn btn-primary btn-sm" href="signup.html?service=1">Записаться</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-media">
+              <img src="img/stretching.jpg" alt="Стретчинг в фитнес-клубе Грация">
+              <span class="service-badge">Растяжка и тонус</span>
+            </div>
+            <div class="service-body">
+              <h3>Стретчинг</h3>
+              <p>Стретчинг (Stretching) – это комплекс упражнений, направленных на интенсивную растяжку связок, а также всех групп мышц, повышение их эластичности, чувствительности и тонуса.</p>
+              <div class="service-footer">
+                <div class="service-price">от 500 руб. <span>за одно занятие</span></div>
+                <a class="btn btn-primary btn-sm" href="signup.html?service=2">Записаться</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-media">
+              <img src="img/jumping.jpg" alt="Джампинг в фитнес-клубе Грация">
+              <span class="service-badge">Кардио и драйв</span>
+            </div>
+            <div class="service-body">
+              <h3>Джампинг</h3>
+              <p>Джампинг (Jumping) — это система кардиотренировок на минибатутах, где под зажигательную музыку спокойные шаги с элементами танцевальных движений чередуются с интенсивными спринтами и высокими прыжками. За счёт таких интервалов пульс остаётся высоким на протяжении всего занятия, а человек не нуждается в отдыхе и тратит много калорий.</p>
+              <div class="service-footer">
+                <div class="service-price">от 650 руб. <span>за одно занятие</span></div>
+                <a class="btn btn-primary btn-sm" href="signup.html?service=3">Записаться</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-media">
+              <img src="img/pilates.jpg" alt="Пилатес в фитнес-клубе Грация">
+              <span class="service-badge">Сила и осанка</span>
+            </div>
+            <div class="service-body">
+              <h3>Пилатес</h3>
+              <p>Пилатес — система упражнений, направленных на детальную проработку мышц тела включая мелкие, не участвующие в обычных упражнениях, увеличение подвижности суставов, позвоночника и эластичности связок.</p>
+              <div class="service-footer">
+                <div class="service-price">от 560 руб. <span>за одно занятие</span></div>
+                <a class="btn btn-primary btn-sm" href="signup.html?service=4">Записаться</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Калькулятор расчёта примерной стоимости абонемента на месяц -->
+    <section class="section section-alt" id="calculator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Калькулятор</span>
+          <h2>Расчёт примерной стоимости абонемента на месяц</h2>
+          <p>Выберите услугу, количество занятий (от 4 до 12) и подходящий тариф.</p>
+        </div>
+
+        <div class="calc-layout reveal">
+          <form class="calc-card" id="costCalculator">
+            <div class="field">
+              <label for="calcService">Услуга</label>
+              <select id="calcService" name="service">
+                <option value="1">Йога (от 600 руб.)</option>
+                <option value="2">Стретчинг (от 500 руб.)</option>
+                <option value="3">Джампинг (от 650 руб.)</option>
+                <option value="4">Пилатес (от 560 руб.)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="calcLessonsRange">Количество занятий на месяц (от 4 до 12)</label>
+              <div class="range-wrap">
+                <input type="range" id="calcLessonsRange" name="lessons" min="4" max="12" step="1" value="8">
+                <span class="range-badge" id="calcLessonsValue">8</span>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom: 0;">
+              <label>Тариф</label>
+              <div class="tariff-grid">
+                <label class="tariff-option">
+                  <input type="radio" name="tariff" value="budget" checked>
+                  <div class="tariff-box">
+                    <strong>Выгодный</strong>
+                    <small>Групповые занятия.</small>
+                  </div>
+                </label>
+
+                <label class="tariff-option">
+                  <input type="radio" name="tariff" value="comfort">
+                  <div class="tariff-box">
+                    <strong>Комфортный</strong>
+                    <small>Занятия в мини группах (2-3 человека).</small>
+                  </div>
+                </label>
+
+                <label class="tariff-option">
+                  <input type="radio" name="tariff" value="intensive">
+                  <div class="tariff-box">
+                    <strong>Усиленный</strong>
+                    <small>Индивидуальные занятия с персональным тренером.</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </form>
+
+          <aside class="calc-result" aria-live="polite">
+            <div class="label">Стоимость абонемента на месяц</div>
+            <div class="calc-total" id="calcTotal">4 800 ₽</div>
+            <p class="calc-meta" id="calcMeta">Йога · 8 зан. · тариф «Выгодный»</p>
+
+            <div class="calc-breakdown">
+              <div><span>Услуга</span><strong id="calcServiceName">Йога</strong></div>
+              <div><span>Тариф</span><strong id="calcTariffName">Выгодный</strong></div>
+              <div><span>За 1 занятие</span><strong id="calcPerLesson">600 ₽</strong></div>
+            </div>
+
+            <a class="btn btn-primary" style="width: 100%;" href="signup.html">Записаться на пробное занятие</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Фитнес-клуб «Грация»</h3>
+          <p>Энергия движения, сила и грация в каждом дне. Индивидуальные и групповые занятия.</p>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="services.html">Услуги и калькулятор</a></li>
+            <li><a href="signup.html">Запись на пробное занятие</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li>📍 г. Москва, ул. Спортивная, д. 24, корп. 2</li>
+            <li>📞 <a href="tel:+74955551234">+7(495)-555-12-34</a></li>
+            <li>✉️ <a href="mailto:info@gracia-club.ru">info@gracia-club.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Фитнес-клуб «Грация»</span>
+        <span>В1_КОД 09.02.09-1-2026-ПУ · Белоносов, группа веб-51</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

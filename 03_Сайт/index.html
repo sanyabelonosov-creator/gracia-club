@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фитнес-клуб «Грация» — главная</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="Логотип фитнес-клуба Грация">
+        <span>Грация</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a class="active" href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a href="signup.html">Запись на пробное занятие</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero с девизом клуба -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">🔥 Фитнес-клуб «Грация»</span>
+          <h1>Энергия движения, сила и <span class="highlight">грация в каждом дне</span></h1>
+          <p class="hero-lead">
+            Индивидуальные и групповые тренировки для любого уровня подготовки: йога, стретчинг, джампинг и пилатес с опытными тренерами.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-pulse" href="signup.html">Записаться на пробное занятие</a>
+            <a class="btn btn-outline" href="services.html">Услуги и цены</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong>4 направления</strong>
+              <span>йога, стретчинг, джампинг, пилатес</span>
+            </div>
+            <div class="stat-chip">
+              <strong>от 500 ₽</strong>
+              <span>за одно занятие</span>
+            </div>
+            <div class="stat-chip">
+              <strong>3 тарифа</strong>
+              <span>под ваш комфорт и ритм</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-card">
+            <img src="img/hero.jpg" alt="Тренировка в фитнес-клубе Грация">
+          </div>
+          <div class="floating-note">
+            <strong>Пробное занятие</strong>
+            Поможем выбрать направление и удобный формат тренировок.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Преимущества клуба (дословно по заданию) -->
+    <section class="section section-alt" id="advantages">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Почему выбирают нас</span>
+          <h2>Преимущества фитнес-клуба «Грация»</h2>
+          <p>Создаём комфортную атмосферу для здоровья, уверенности и стабильных результатов.</p>
+        </div>
+
+        <div class="advantages-grid">
+          <article class="adv-card reveal">
+            <div class="adv-icon" aria-hidden="true">🏆</div>
+            <h3>Опыт и профессионализм</h3>
+            <p>Мы – профессионалы с многолетним опытом работы в сфере фитнеса и оказания услуг.</p>
+          </article>
+
+          <article class="adv-card reveal">
+            <div class="adv-icon" aria-hidden="true">⚡</div>
+            <h3>Фокус на результате</h3>
+            <p>Мы знаем потребности в фитнесе и прилагаем максимальные усилия для эффективного их удовлетворения, чтобы сделать Ваше пребывание в нашем клубе максимально простым, удобным и приносящим желаемый результат.</p>
+          </article>
+
+          <article class="adv-card reveal">
+            <div class="adv-icon" aria-hidden="true">🎁</div>
+            <h3>Программа лояльности</h3>
+            <p>Сотрудничество с широким спектром компаний на рынке товаров и услуг России позволяет нам предложить уникальную программу лояльности для наших клиентов.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Слайдер с отзывами -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Отзывы клиентов</span>
+          <h2>Истории наших участниц и участников</h2>
+          <p>Что говорят о тренировках, тренерах и атмосфере в «Грации».</p>
+        </div>
+
+        <div class="slider-shell reveal" aria-roledescription="carousel" aria-label="Отзывы клиентов">
+          <div class="slider-track" id="reviewsTrack">
+            <div class="slide">
+              <div class="slide-stars" aria-label="5 из 5 звёзд">★★★★★</div>
+              <blockquote>
+                «Хожу на стретчинг по тарифу «Комфортный» в мини-группе — за два месяца ушла усталость в спине, появилась лёгкость и красивая осанка!»
+              </blockquote>
+              <div class="slide-author">
+                <div class="author-avatar">ОК</div>
+                <div>
+                  <strong>Ольга Кузнецова</strong>
+                  <span>Стретчинг · мини-группа (2–3 человека)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-stars" aria-label="5 из 5 звёзд">★★★★★</div>
+              <blockquote>
+                «Джампинг — это чистый заряд драйва! За 45 минут сжигается максимум калорий, а музыка и энергия тренера не дают остановиться.»
+              </blockquote>
+              <div class="slide-author">
+                <div class="author-avatar">АС</div>
+                <div>
+                  <strong>Алина Соколова</strong>
+                  <span>Джампинг · тариф «Выгодный»</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide">
+              <div class="slide-stars" aria-label="5 из 5 звёзд">★★★★★</div>
+              <blockquote>
+                «Взял индивидуальные занятия по йоге и пилатесу. Очень удобно, что тренер подстраивает нагрузку под мой график и уровень.»
+              </blockquote>
+              <div class="slide-author">
+                <div class="author-avatar">ДВ</div>
+                <div>
+                  <strong>Дмитрий Волков</strong>
+                  <span>Йога и пилатес · тариф «Усиленный»</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" id="sliderPrev" type="button" aria-label="Предыдущий отзыв">‹</button>
+          <div class="slider-dots" id="sliderDots" aria-label="Переключение отзывов"></div>
+          <button class="slider-btn" id="sliderNext" type="button" aria-label="Следующий отзыв">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Переход на страницу «Услуги» -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Подберите услугу и рассчитайте абонемент на месяц</h2>
+            <p>Йога, стретчинг, джампинг и пилатес — сравните цены и посчитайте стоимость от 4 до 12 занятий в нашем калькуляторе.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="services.html">Перейти на страницу «Услуги» →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Фитнес-клуб «Грация»</h3>
+          <p>Энергия движения, сила и грация в каждом дне. Индивидуальные и групповые занятия.</p>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="services.html">Услуги и калькулятор</a></li>
+            <li><a href="signup.html">Запись на пробное занятие</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li>📍 г. Москва, ул. Спортивная, д. 24, корп. 2</li>
+            <li>📞 <a href="tel:+74955551234">+7(495)-555-12-34</a></li>
+            <li>✉️ <a href="mailto:info@gracia-club.ru">info@gracia-club.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Фитнес-клуб «Грация»</span>
+        <span>В1_КОД 09.02.09-1-2026-ПУ · Белоносов, группа веб-51</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

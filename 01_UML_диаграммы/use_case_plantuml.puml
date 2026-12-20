@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Клиент" as Client
+actor "Администратор" as Admin
+actor "Тренер" as Trainer
+
+rectangle "Фитнес-клуб «Грация»" {
+  usecase "Просмотр услуг и цен" as UC_View
+  usecase "Расчёт стоимости абонемента" as UC_Calc
+  usecase "Запись на пробное занятие" as UC_Trial
+  usecase "Консультация по видам абонементов" as UC_Consult
+  usecase "Регистрация клиента\n(ФИО, адрес, телефон, email)" as UC_Reg
+  usecase "Согласие с политикой клуба" as UC_Policy
+  usecase "Оформление и оплата абонемента" as UC_Pay
+  usecase "Выдача фирменной карты-абонемента" as UC_Issue
+  usecase "Закрепление тренера за абонементом" as UC_Assign
+  usecase "Учёт клиентов и тренеров" as UC_Manage
+  usecase "Проведение групповых занятий" as UC_Group
+  usecase "Проведение индивидуальных занятий" as UC_Indiv
+}
+
+Client --> UC_View
+Client --> UC_Calc
+Client --> UC_Trial
+Client --> UC_Consult
+Client --> UC_Pay
+
+UC_Reg ..> UC_Policy : <<include>>
+UC_Trial ..> UC_Policy : <<include>>
+UC_Pay ..> UC_Reg : <<include>>
+UC_Pay ..> UC_Issue : <<include>>
+
+Admin --> UC_Consult
+Admin --> UC_Reg
+Admin --> UC_Issue
+Admin --> UC_Assign
+Admin --> UC_Manage
+
+Trainer --> UC_Group
+Trainer --> UC_Indiv
+UC_Assign ..> Trainer
+@enduml

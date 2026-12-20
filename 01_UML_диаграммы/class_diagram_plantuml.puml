@@ -1,0 +1,81 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Клиент {
+  - clientId: int
+  - fullName: string
+  - address: string
+  - phone: string
+  - email: string
+  - policyAccepted: bool
+  + register(): void
+  + bookTrial(): TrialSignup
+  + buyMembership(): Membership
+}
+
+class Администратор {
+  - adminId: int
+  - fullName: string
+  - phone: string
+  + consultClient(client: Клиент): void
+  + issueMembership(m: Абонемент): void
+  + assignTrainer(m: Абонемент, t: Тренер): void
+  + manageRecords(): void
+}
+
+class Тренер {
+  - trainerId: int
+  - fullName: string
+  - lessonFormat: string
+  - specialization: string
+  + conductGroupClass(): void
+  + conductIndividualClass(): void
+}
+
+class Услуга {
+  - serviceId: int
+  - name: string
+  - description: string
+  - imagePath: string
+  + getPrice(tariff: Тариф): decimal
+}
+
+class Тариф {
+  - tariffId: int
+  - code: string
+  - name: string
+  - formatDescription: string
+}
+
+class Абонемент {
+  - membershipId: int
+  - cardNumber: string
+  - durationType: string
+  - lessonsCount: int
+  - totalPrice: decimal
+  - status: string
+  + calculatePrice(): decimal
+}
+
+class ЗаявкаНаПробное {
+  - signupId: int
+  - fullName: string
+  - phone: string
+  - email: string
+  - policyAccepted: bool
+  - createdAt: datetime
+  + validate(): bool
+  + saveToDb(): void
+}
+
+Клиент "1" --> "0..*" ЗаявкаНаПробное : подаёт
+ЗаявкаНаПробное "0..*" --> "1" Услуга : выбирает
+Клиент "1" --> "0..*" Абонемент : владеет
+Абонемент "0..*" --> "1" Услуга : включает
+Абонемент "0..*" --> "1" Тариф : по тарифу
+Абонемент "0..*" --> "1" Тренер : закреплён за
+Администратор "1" --> "0..*" Абонемент : оформляет
+Администратор "1" --> "0..*" Клиент : ведёт учёт
+Администратор "1" --> "0..*" Тренер : ведёт учёт
+Тренер "1..*" -- "1..*" Услуга : проводит
+@enduml

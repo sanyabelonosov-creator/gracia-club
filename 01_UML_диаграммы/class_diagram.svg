@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .title { font-size: 22px; font-weight: 800; fill: #1e1b4b; }
+      .subtitle { font-size: 13px; fill: #64748b; }
+      .box { fill: #ffffff; stroke: #4f46e5; stroke-width: 2; }
+      .hdr { fill: #4f46e5; }
+      .hdr-pink { fill: #e11d48; }
+      .hdr-green { fill: #059669; }
+      .cname { font-size: 14px; font-weight: 800; fill: #ffffff; text-anchor: middle; }
+      .item { font-size: 11.5px; fill: #1e293b; }
+      .line { stroke: #475569; stroke-width: 1.8; fill: none; }
+      .mult { font-size: 11.5px; font-weight: 700; fill: #be185d; }
+      .rel { font-size: 11px; fill: #475569; font-style: italic; }
+    </style>
+  </defs>
+
+  <rect width="1160" height="760" fill="#f8fafc"/>
+  <text x="580" y="38" text-anchor="middle" class="title">Диаграмма классов (Class Diagram) — Фитнес-клуб «Грация»</text>
+  <text x="580" y="58" text-anchor="middle" class="subtitle">Модуль № 1 · В1_КОД 09.02.09-1-2026-ПУ</text>
+
+  <!-- Клиент -->
+  <g transform="translate(40, 95)">
+    <rect width="235" height="205" rx="8" class="box" stroke="#e11d48"/>
+    <rect width="235" height="32" rx="8" class="hdr-pink"/>
+    <rect y="22" width="235" height="10" class="hdr-pink"/>
+    <text x="117" y="21" class="cname">Клиент</text>
+    <text x="12" y="54" class="item">- clientId: int</text>
+    <text x="12" y="72" class="item">- fullName: string</text>
+    <text x="12" y="90" class="item">- address: string</text>
+    <text x="12" y="108" class="item">- phone: string</text>
+    <text x="12" y="126" class="item">- email: string</text>
+    <text x="12" y="144" class="item">- policyAccepted: bool</text>
+    <line x1="0" y1="154" x2="235" y2="154" stroke="#cbd5e1"/>
+    <text x="12" y="173" class="item">+ register(): void</text>
+    <text x="12" y="191" class="item">+ bookTrial(): ЗаявкаНаПробное</text>
+  </g>
+
+  <!-- Администратор -->
+  <g transform="translate(450, 95)">
+    <rect width="255" height="170" rx="8" class="box"/>
+    <rect width="255" height="32" rx="8" class="hdr"/>
+    <rect y="22" width="255" height="10" class="hdr"/>
+    <text x="127" y="21" class="cname">Администратор</text>
+    <text x="12" y="54" class="item">- adminId: int</text>
+    <text x="12" y="72" class="item">- fullName: string</text>
+    <text x="12" y="90" class="item">- phone: string</text>
+    <line x1="0" y1="100" x2="255" y2="100" stroke="#cbd5e1"/>
+    <text x="12" y="119" class="item">+ consultClient(): void</text>
+    <text x="12" y="137" class="item">+ issueMembership(): void</text>
+    <text x="12" y="155" class="item">+ assignTrainer(): void</text>
+  </g>
+
+  <!-- Тренер -->
+  <g transform="translate(865, 95)">
+    <rect width="255" height="175" rx="8" class="box" stroke="#059669"/>
+    <rect width="255" height="32" rx="8" class="hdr-green"/>
+    <rect y="22" width="255" height="10" class="hdr-green"/>
+    <text x="127" y="21" class="cname">Тренер</text>
+    <text x="12" y="54" class="item">- trainerId: int</text>
+    <text x="12" y="72" class="item">- fullName: string</text>
+    <text x="12" y="90" class="item">- lessonFormat: enum</text>
+    <text x="12" y="108" class="item">- specialization: string</text>
+    <line x1="0" y1="118" x2="255" y2="118" stroke="#cbd5e1"/>
+    <text x="12" y="138" class="item">+ conductGroupClass(): void</text>
+    <text x="12" y="156" class="item">+ conductIndividualClass(): void</text>
+  </g>
+
+  <!-- ЗаявкаНаПробное -->
+  <g transform="translate(40, 405)">
+    <rect width="245" height="205" rx="8" class="box" stroke="#e11d48"/>
+    <rect width="245" height="32" rx="8" class="hdr-pink"/>
+    <rect y="22" width="245" height="10" class="hdr-pink"/>
+    <text x="122" y="21" class="cname">ЗаявкаНаПробное</text>
+    <text x="12" y="54" class="item">- signupId: int</text>
+    <text x="12" y="72" class="item">- fullName: string (кириллица)</text>
+    <text x="12" y="90" class="item">- phone: string (+7(XXX)...)</text>
+    <text x="12" y="108" class="item">- email: string</text>
+    <text x="12" y="126" class="item">- policyAccepted: bool</text>
+    <text x="12" y="144" class="item">- createdAt: datetime</text>
+    <line x1="0" y1="154" x2="245" y2="154" stroke="#cbd5e1"/>
+    <text x="12" y="173" class="item">+ validate(): bool</text>
+    <text x="12" y="191" class="item">+ saveToDb(): void</text>
+  </g>
+
+  <!-- Абонемент -->
+  <g transform="translate(440, 385)">
+    <rect width="275" height="225" rx="8" class="box"/>
+    <rect width="275" height="32" rx="8" class="hdr"/>
+    <rect y="22" width="275" height="10" class="hdr"/>
+    <text x="137" y="21" class="cname">Абонемент</text>
+    <text x="12" y="54" class="item">- membershipId: int</text>
+    <text x="12" y="72" class="item">- cardNumber: string</text>
+    <text x="12" y="90" class="item">- durationType: enum (разовый/мес)</text>
+    <text x="12" y="108" class="item">- lessonsCount: int (4..12)</text>
+    <text x="12" y="126" class="item">- totalPrice: decimal</text>
+    <text x="12" y="144" class="item">- status: enum</text>
+    <line x1="0" y1="154" x2="275" y2="154" stroke="#cbd5e1"/>
+    <text x="12" y="174" class="item">+ calculatePrice(): decimal</text>
+    <text x="12" y="192" class="item">+ activate(): void</text>
+  </g>
+
+  <!-- Услуга -->
+  <g transform="translate(865, 390)">
+    <rect width="255" height="165" rx="8" class="box" stroke="#059669"/>
+    <rect width="255" height="32" rx="8" class="hdr-green"/>
+    <rect y="22" width="255" height="10" class="hdr-green"/>
+    <text x="127" y="21" class="cname">Услуга</text>
+    <text x="12" y="54" class="item">- serviceId: int</text>
+    <text x="12" y="72" class="item">- name: string</text>
+    <text x="12" y="90" class="item">- description: text</text>
+    <text x="12" y="108" class="item">- imagePath: string</text>
+    <line x1="0" y1="118" x2="255" y2="118" stroke="#cbd5e1"/>
+    <text x="12" y="138" class="item">+ getPrice(tariff): decimal</text>
+  </g>
+
+  <!-- Тариф -->
+  <g transform="translate(450, 650)">
+    <rect width="255" height="90" rx="8" class="box"/>
+    <rect width="255" height="28" rx="8" class="hdr"/>
+    <rect y="18" width="255" height="10" class="hdr"/>
+    <text x="127" y="19" class="cname">Тариф</text>
+    <text x="12" y="48" class="item">- code: выгодный / комфортный / усиленный</text>
+    <text x="12" y="68" class="item">- formatDescription: string</text>
+  </g>
+
+  <!-- Associations -->
+  <line x1="158" y1="300" x2="158" y2="405" class="line"/>
+  <text x="166" y="318" class="mult">1</text>
+  <text x="166" y="395" class="mult">0..*</text>
+  <text x="166" y="356" class="rel">подаёт</text>
+
+  <line x1="275" y1="180" x2="450" y2="180" class="line"/>
+  <text x="285" y="172" class="mult">0..*</text>
+  <text x="430" y="172" class="mult">1</text>
+  <text x="330" y="172" class="rel">ведёт учёт</text>
+
+  <line x1="705" y1="180" x2="865" y2="180" class="line"/>
+  <text x="715" y="172" class="mult">1</text>
+  <text x="835" y="172" class="mult">0..*</text>
+  <text x="752" y="172" class="rel">ведёт учёт</text>
+
+  <line x1="578" y1="265" x2="578" y2="385" class="line"/>
+  <text x="586" y="284" class="mult">1</text>
+  <text x="586" y="375" class="mult">0..*</text>
+  <text x="586" y="330" class="rel">оформляет</text>
+
+  <line x1="275" y1="250" x2="440" y2="440" class="line"/>
+  <text x="286" y="275" class="mult">1</text>
+  <text x="405" y="425" class="mult">0..*</text>
+
+  <line x1="715" y1="472" x2="865" y2="472" class="line"/>
+  <text x="725" y="464" class="mult">0..*</text>
+  <text x="845" y="464" class="mult">1</text>
+  <text x="760" y="464" class="rel">включает</text>
+
+  <line x1="992" y1="270" x2="992" y2="390" class="line"/>
+  <text x="1000" y="288" class="mult">1..*</text>
+  <text x="1000" y="380" class="mult">1..*</text>
+  <text x="1000" y="336" class="rel">проводит</text>
+
+  <line x1="715" y1="415" x2="865" y2="230" class="line"/>
+  <text x="726" y="395" class="mult">0..*</text>
+  <text x="838" y="246" class="mult">1</text>
+  <text x="760" y="310" class="rel">закреплён за</text>
+
+  <line x1="578" y1="610" x2="578" y2="650" class="line"/>
+  <text x="586" y="625" class="mult">0..*</text>
+  <text x="586" y="644" class="mult">1</text>
+
+  <path d="M285,550 L360,550 L360,635 L992,635 L992,555" class="line"/>
+  <text x="295" y="542" class="mult">0..*</text>
+  <text x="1000" y="575" class="mult">1</text>
+  <text x="650" y="628" class="rel">выбранная услуга</text>
+</svg>

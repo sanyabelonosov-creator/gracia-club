@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запись на пробное занятие — Фитнес-клуб «Грация»</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="Логотип фитнес-клуба Грация">
+        <span>Грация</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a class="active" href="signup.html">Запись на пробное занятие</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Запись на пробное занятие</h1>
+        <p>Заполните все обязательные поля — администратор свяжется с вами и подберёт удобное время тренировки.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="signup-layout">
+          <div class="form-card reveal">
+            <form id="signupForm" action="../04_База_данных_и_Backend/submit_signup.php" method="POST" novalidate>
+              <div class="field" data-field="fullName">
+                <label for="fullName">ФИО <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="Иванова Анна Сергеевна" autocomplete="name" required>
+                <div class="field-error" role="alert"></div>
+              </div>
+
+              <div class="field" data-field="phone">
+                <label for="phone">Номер телефона <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+7(999)-123-45-67" autocomplete="tel" required>
+                <div class="field-error" role="alert"></div>
+              </div>
+
+              <div class="field" data-field="email">
+                <label for="email">Адрес электронной почты <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="client@example.ru" autocomplete="email" required>
+                <div class="field-error" role="alert"></div>
+              </div>
+
+              <div class="field" data-field="serviceId">
+                <label for="serviceId">Выбор услуги <span class="req">*</span></label>
+                <select id="serviceId" name="serviceId" required>
+                  <option value="">— Выберите услугу —</option>
+                  <option value="1">Йога</option>
+                  <option value="2">Стретчинг</option>
+                  <option value="3">Джампинг</option>
+                  <option value="4">Пилатес</option>
+                </select>
+                <div class="field-error" role="alert"></div>
+              </div>
+
+              <div class="field" data-field="policy">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="policy" name="policy" value="1" required>
+                  <span>Я согласен(а) с политикой клуба и обработкой персональных данных <span class="req">*</span></span>
+                </label>
+                <div class="field-error" role="alert"></div>
+              </div>
+
+              <button class="btn btn-primary" type="submit" style="width: 100%;">Записаться</button>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <aside class="info-card reveal">
+            <img src="img/studio_jump.jpg" alt="Зал фитнес-клуба Грация" style="border-radius:14px; margin-bottom:16px; aspect-ratio:16/10; object-fit:cover;">
+            <h2 style="margin:0 0 8px; font-size:1.22rem;">Правила заполнения формы</h2>
+            <ul class="info-list">
+              <li>🔤 <span><strong>ФИО:</strong> только символы кириллицы и пробелы.</span></li>
+              <li>📱 <span><strong>Телефон:</strong> формат <code>+7(XXX)-XXX-XX-XX</code>.</span></li>
+              <li>✉️ <span><strong>Email:</strong> корректный адрес электронной почты.</span></li>
+              <li>✅ <span><strong>Обязательно:</strong> выбор услуги и согласие с политикой клуба.</span></li>
+            </ul>
+          </aside>
+        </div>
+
+        <section class="saved-signups" id="savedSignupsSection" style="display: none;">
+          <h3>Недавно отправленные заявки (локальная копия)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ФИО</th>
+                  <th>Телефон</th>
+                  <th>Email</th>
+                  <th>Услуга</th>
+                  <th>Дата</th>
+                </tr>
+              </thead>
+              <tbody id="savedSignupsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Фитнес-клуб «Грация»</h3>
+          <p>Энергия движения, сила и грация в каждом дне. Индивидуальные и групповые занятия.</p>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="services.html">Услуги и калькулятор</a></li>
+            <li><a href="signup.html">Запись на пробное занятие</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li>📍 г. Москва, ул. Спортивная, д. 24, корп. 2</li>
+            <li>📞 <a href="tel:+74955551234">+7(495)-555-12-34</a></li>
+            <li>✉️ <a href="mailto:info@gracia-club.ru">info@gracia-club.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Фитнес-клуб «Грация»</span>
+        <span>В1_КОД 09.02.09-1-2026-ПУ · Белоносов, группа веб-51</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
